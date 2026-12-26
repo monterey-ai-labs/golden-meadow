@@ -1,3 +1,4 @@
+import { listen, nameTag, weatherLayer } from './meadow-settings.js'
 import { sprites } from './sprites.js'
 import { pack } from './dogs.js'
 import { scenery } from './scenery.js'
@@ -24,6 +25,7 @@ function landscape(tall) {
 }
 const [goldens, play] = await Promise.all([load('goldens'), load('play'), landscape(tallView())])
 const sprite = sprites([goldens, play])
+let options
 let farm,
   dogs,
   last = 0,
@@ -52,15 +54,20 @@ async function resize() {
 
 function draw() {
   farm.field(ctx, time)
-  dogs.render(ctx, time, farm.sun, farm.grass)
+  const dog = dogs.render(ctx, time, farm.sun, farm.grass, options?.ball)
   farm.atmosphere(ctx, time)
+  if (options) {
+    weatherLayer(ctx, options.weather, time)
+    nameTag(ctx, options.puppy, dog)
+  }
 }
 function frame(now) {
   if (farm && !paused && now - last >= 32) {
     const dt = Math.min((now - last) / 1000, 0.08)
     last = now
-    time += dt
-    dogs.update(dt)
+    const elapsed = dt * ((options?.speed ?? 100) / 100)
+    time += elapsed
+    dogs.update(elapsed)
     draw()
     if (enabled) sounds.update()
   }
@@ -113,6 +120,10 @@ function toss(x, y) {
   dogs.toss(x, y)
 }
 await resize()
+listen((next) => {
+  options = next
+  draw()
+})
 expand.hidden = !document.fullscreenEnabled
 sound.hidden = !window.AudioContext
 window.addEventListener('resize', resize)

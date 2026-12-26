@@ -161,8 +161,14 @@ const pattern = [
   ' dooooodd ',
   '  ddddd   ',
 ]
-const colors = { o: '#dc391c', h: '#ffe8b7', r: '#ff6537', d: '#8c2934', y: '#ffca47' }
-export function paintBall(ctx, x, y, r) {
+const palettes = {
+  red: { o: '#dc391c', h: '#ffe8b7', r: '#ff6537', d: '#8c2934', y: '#ffca47' },
+  blue: { o: '#284acc', h: '#bffbff', r: '#4579fb', d: '#1d2767', y: '#87f7fc' },
+  yellow: { o: '#ffbf14', h: '#fffccc', r: '#ffdb2b', d: '#ba6f02', y: '#ff6542' },
+  violet: { o: '#813bcc', h: '#ffddfc', r: '#bd71ff', d: '#4b2185', y: '#ff90eb' },
+}
+export function paintBall(ctx, x, y, r, shade = 'red') {
+  const colors = palettes[shade]
   for (let j = 0; j < pattern.length; j++) {
     for (let i = 0; i < 10; i++) {
       const color = colors[pattern[j][i]]

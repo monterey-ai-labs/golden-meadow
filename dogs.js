@@ -204,7 +204,7 @@ export function pack(w, h, tall, sprite) {
     }
   }
 
-  function render(ctx, t, sun, grass) {
+  function render(ctx, t, sun, grass, color) {
     const [sit, rest] = restingPair(t)
     const dogs = [
       { x: tall ? 0.229 : 0.183, y: tall ? 0.815 : 0.812, face: 1, index: sit, scale: 1.02 },
@@ -235,7 +235,7 @@ export function pack(w, h, tall, sprite) {
       paintDog(ctx, dog)
       grass(ctx, dog)
       if (carried && dog === hero) {
-        paintBall(ctx, dog.x + dog.face * dog.sprite.mx, dog.y + dog.sprite.my, (radius * dog.size) / unit)
+        paintBall(ctx, dog.x + dog.face * dog.sprite.mx, dog.y + dog.sprite.my, (radius * dog.size) / unit, color)
       }
     }
     if (!carried) {
@@ -243,8 +243,9 @@ export function pack(w, h, tall, sprite) {
       ctx.beginPath()
       ctx.ellipse(Math.round(ball.x), Math.round(ball.y), radius * 1.18, radius * 0.46, 0, 0, 2 * Math.PI)
       ctx.fill()
-      paintBall(ctx, ball.x, ball.y - radius - ball.height, radius)
+      paintBall(ctx, ball.x, ball.y - radius - ball.height, radius, color)
     }
+    return hero
   }
   function resize(width, rows, portrait) {
     for (const pt of [runner, ball, target, destination, arc]) {
