@@ -12,7 +12,7 @@ const tallView = () => innerWidth / innerHeight < 0.94
 
 async function load(file) {
   const image = new Image()
-  image.src = file + '.png'
+  image.src = file + '.webp'
   await image.decode()
   return image
 }
@@ -47,6 +47,7 @@ async function resize() {
   if (dogs) dogs.resize(w, h, tall)
   else dogs = pack(w, h, tall, sprite)
   draw()
+  document.body.classList.remove('loading')
 }
 
 function draw() {

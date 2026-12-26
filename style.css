@@ -10,6 +10,21 @@ body {
   user-select: none;
   -webkit-user-select: none;
 }
+/* Match the canvas crop while the animation sheets arrive. */
+.loading {
+  background: #91bcdf url(meadow.webp) center 51% / max(100vw, 156dvh) clamp(100dvh, 47.5vw, 116dvh) no-repeat;
+}
+@media (aspect-ratio < 94/100) {
+  .loading {
+    background-image: url(meadow-tall.webp);
+    background-size: max(100vw, 54dvh) clamp(100dvh, 139vw, 116dvh);
+  }
+}
+.loading #meadow,
+.loading nav,
+.loading #hint {
+  visibility: hidden;
+}
 #meadow {
   display: block;
   width: 100vw;

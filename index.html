@@ -7,10 +7,16 @@
     <title>Golden Meadow</title>
     <link rel="icon" href="paw.svg" />
     <link rel="stylesheet" href="style.css" />
-    <link rel="preload" as="image" href="meadow.png" media="(min-aspect-ratio: 94/100)" />
-    <link rel="preload" as="image" href="meadow-tall.png" media="(max-aspect-ratio: 94/100)" />
+    <link rel="preload" as="image" href="meadow.webp" media="(min-aspect-ratio: 94/100)" />
+    <link rel="preload" as="image" href="meadow-tall.webp" media="(max-aspect-ratio: 94/100)" />
+    <link rel="preload" as="image" href="goldens.webp" />
+    <link rel="preload" as="image" href="play.webp" />
+    <link rel="modulepreload" href="dogs.js" />
+    <link rel="modulepreload" href="sprites.js" />
+    <link rel="modulepreload" href="sounds.js" />
+    <link rel="modulepreload" href="scenery.js" />
   </head>
-  <body>
+  <body class="loading">
     <canvas
       id="meadow"
       aria-label="Six English Cream golden retrievers playing on a sunny farm. Tap the field or press Enter to throw a ball."
